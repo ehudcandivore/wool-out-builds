@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Prototype</title>
+    <link rel="icon" href="data:," />
+    <style>html,body{overscroll-behavior:none;background:#14182b;height:100%;margin:0;overflow:hidden}#phone{width:100%;height:100dvh;position:relative}#game{touch-action:none;-webkit-user-select:none;user-select:none;width:100%;height:100%}#free{inset:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none;position:absolute}.on-phone,#guides{display:none}html.framed,html.framed body{background:#1d1f24!important}html.framed body{place-items:center;display:grid}html.framed #phone{--w:min(calc((100dvh - 28px) / 2.27), calc((100vw - 28px) / 1.1));--pt:calc(var(--w) / 393);width:var(--w);height:calc(var(--w) * 2556 / 1179);border-radius:calc(55 * var(--pt));box-shadow:0 0 0 calc(13 * var(--pt)) #050506, 0 0 0 calc(17 * var(--pt)) #77797f, 0 0 0 calc(18 * var(--pt)) #3d3e43, 0 calc(12 * var(--pt)) calc(40 * var(--pt)) calc(10 * var(--pt)) #0000008c}html.framed #game{border-radius:inherit;overflow:hidden}html.framed #free{inset:calc(59 * var(--pt)) 0 calc(34 * var(--pt))}html.framed .on-phone{pointer-events:none;display:block;position:absolute}#island{top:calc(11 * var(--pt));left:calc(50% - 63 * var(--pt));width:calc(126 * var(--pt));height:calc(37 * var(--pt));border-radius:calc(19 * var(--pt));background:#000}#home{bottom:calc(8 * var(--pt));left:calc(50% - 69.5 * var(--pt));width:calc(139 * var(--pt));height:calc(5 * var(--pt));border-radius:calc(3 * var(--pt));background:#14100ccc}#clock,#signal{top:calc(11 * var(--pt));height:calc(37 * var(--pt));width:calc(133 * var(--pt));color:#1c1a18}#clock{text-align:center;font:600 calc(17 * var(--pt)) / calc(37 * var(--pt)) system-ui, -apple-system, "Segoe UI", sans-serif;text-indent:calc(14 * var(--pt));left:0}#signal{right:0}#signal svg{top:calc(12 * var(--pt));left:calc(26 * var(--pt));width:calc(78 * var(--pt));height:calc(13 * var(--pt));position:absolute}.unsafe{color:#c81e46e6;font:600 calc(8.5 * var(--pt)) system-ui, sans-serif;letter-spacing:.04em;background:#e6325a12;left:0;right:0}.unsafe span{right:calc(44 * var(--pt));position:absolute}#unsafe-top{height:calc(59 * var(--pt));border-radius:calc(55 * var(--pt)) calc(55 * var(--pt)) 0 0;border-bottom:1px dashed #dc2850cc;top:0}#unsafe-top span{bottom:calc(1.5 * var(--pt))}#unsafe-bottom{height:calc(34 * var(--pt));border-radius:0 0 calc(55 * var(--pt)) calc(55 * var(--pt));border-top:1px dashed #dc2850cc;bottom:0}#unsafe-bottom span{top:calc(1.5 * var(--pt))}html.framed:not(.guides) .unsafe{display:none}html.framed #guides{color:#d9dbe0;cursor:pointer;background:#2a2d34;border:1px solid #555861;border-radius:8px;padding:6px 10px;font:12px system-ui,sans-serif;display:block;position:fixed;top:10px;left:10px}</style>
+    <script type="module" crossorigin src="./assets/index-DWthwgfR.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/dist-CkZjv7av.js">
+  </head>
+  <body>
+    <div id="phone">
+      <div id="game"></div>
+      <div id="free"></div>
+      <div class="on-phone unsafe" id="unsafe-top"><span>SAFE AREA</span></div>
+      <div class="on-phone unsafe" id="unsafe-bottom"><span>SAFE AREA</span></div>
+      <div class="on-phone" id="clock">9:41</div>
+      <div class="on-phone" id="signal">
+        <svg viewBox="0 0 78 13" fill="currentColor">
+          <rect x="0" y="8" width="3" height="4" rx="1" />
+          <rect x="5" y="6" width="3" height="6" rx="1" />
+          <rect x="10" y="3.5" width="3" height="8.5" rx="1" />
+          <rect x="15" y="1" width="3" height="11" rx="1" />
+          <path d="M25 5.2a9.5 9.5 0 0 1 14 0l-1.6 1.7a7.2 7.2 0 0 0-10.8 0zM28 8.3a5.4 5.4 0 0 1 8 0l-1.7 1.7a3 3 0 0 0-4.6 0zM32 9.8l1.7 1.7-1.7 1.5-1.7-1.5z" />
+          <rect x="47.5" y="0.5" width="25" height="12" rx="3.5" fill="none" stroke="currentColor" opacity="0.4" />
+          <rect x="49.5" y="2.5" width="21" height="8" rx="2" />
+          <path d="M74 4.5v4a2.2 2.2 0 0 0 0-4z" opacity="0.45" />
+        </svg>
+      </div>
+      <div class="on-phone" id="island"></div>
+      <div class="on-phone" id="home"></div>
+    </div>
+    <button id="guides" type="button"></button>
+    <script>
+      {
+        const asked = new URLSearchParams(location.search);
+        const computer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (asked.has('frame') || (computer && !asked.has('bare'))) {
+          const page = document.documentElement.classList;
+          const button = document.getElementById('guides');
+          const show = (on) => {
+            page.toggle('guides', on);
+            button.textContent = on ? 'Safe area: shown' : 'Safe area: hidden';
+          };
+          page.add('framed');
+          show(true);
+          button.onclick = () => show(!page.contains('guides'));
+        }
+      }
+    </script>
+  </body>
+</html>
