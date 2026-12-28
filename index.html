@@ -95,10 +95,10 @@
       const by = (id) => document.getElementById(id);
       const android = /android/i.test(navigator.userAgent);
 
-      /** A link can bring a level along, after the #. It goes on to wherever the player opens it. */
+      /** A link can bring a level along after the #, or name one after the ?. It goes on to wherever the player opens it. */
       function show() {
-        const level = location.hash.startsWith('#level=') ? location.hash : '';
-        by('about').textContent = level ? 'Somebody sent you a level' : 'Test build';
+        const level = location.hash.startsWith('#level=') ? location.hash : (/[?&](level=\d+)/.exec(location.search)?.[1] ?? '').replace(/^(?=l)/, '?');
+        by('about').textContent = level ? 'You have a link to a level' : 'Test build';
         by('play').href = `play/${level}`;
         by('open').href = `woolout://play${level}`;
         by('open').hidden = !(level && android);
